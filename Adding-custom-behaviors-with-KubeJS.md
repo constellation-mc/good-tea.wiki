@@ -4,7 +4,7 @@ Example:
 
 Works with KJS 6
 
-```
+```javascript
 const TeaBehavior = Java.loadClass("me.melontini.goodtea.behaviors.TeaBehavior")
 
 StartupEvents.postInit(event => {
