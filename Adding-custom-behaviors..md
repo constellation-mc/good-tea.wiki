@@ -1,20 +1,28 @@
 ## Data packs
 
-Create a file ending in `.json` in `good_tea/behaviors`.
+Since 1.2.0 Good Tea uses [Commander](https://modrinth.com/mod/cmd) to add custom behaviors. So you'll have to have this mod installed. You can learn about commands, Arithmetica and more over at its wiki. https://constellation-mc.github.io/commander/
+
+Create a file ending in `.json` in `commander/behaviors`.
 
 Example:
 
+`parameters` accepts additional `complement` (d: true) and `disabled` (d: false) parameters.
+
 ```json
 {
-    "item_id": "minecraft:cactus", //can be an array []
-    "disabled": false, //If all behaviors for the items above are off.
-    "complement": true, //Should this behavior block others
-    "user_commands": [ //Execute with user context (@s, @p)
-        "/kill @s"
-    ],
-    "server_commands": [ //Executed with server context.
-        "/kick @a"
-    ]
+  "event": "good-tea:drank_tea",
+  "parameters": {
+    "items": "minecraft:cactus" //can be an array
+  },
+  "commands": [
+    {
+      "type": "commander:commands",
+      "selector": "this_entity",
+      "commands": [
+        "/cmd:explode"
+      ]
+    }
+  ]
 }
 ```
 
